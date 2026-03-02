@@ -1,0 +1,23 @@
+title: Linux SSH Remote Command Execution Pattern
+id: 3964e3ba-2d20-4ee2-9ca5-a695aa7f13ef
+status: experimental
+description: Detects ssh usage likely executing remote command directly.
+author: project-lab
+date: 2026-03-02
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_ssh:
+    CommandLine|contains: 'ssh '
+  selection_remote:
+    CommandLine|contains:
+      - '@'
+      - "'"
+  condition: selection_ssh and selection_remote
+falsepositives:
+  - Legitimate remote administration over SSH
+level: medium
+tags:
+  - attack.lateral_movement
+  - attack.t1021.004

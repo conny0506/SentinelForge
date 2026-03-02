@@ -39,7 +39,7 @@ Initial planned scenarios:
 1. Suspicious script execution (Windows + Linux)
 2. Credential access attempts (Windows + Linux)
 3. Persistence mechanisms (Windows + Linux)
-4. Lateral movement attempts
+4. Lateral movement attempts (Windows + Linux)
 5. Data exfiltration behavior
 
 Scenario specs live under [`docs/scenarios`](docs/scenarios).
@@ -85,7 +85,8 @@ Scenario specs live under [`docs/scenarios`](docs/scenarios).
 3. Run Scenario 001 from [`docs/scenarios/SCN-001-suspicious-script-execution.md`](docs/scenarios/SCN-001-suspicious-script-execution.md).
 4. Run Scenario 002 from [`docs/scenarios/SCN-002-credential-access-attempts.md`](docs/scenarios/SCN-002-credential-access-attempts.md).
 5. Run Scenario 003 from [`docs/scenarios/SCN-003-persistence-mechanisms.md`](docs/scenarios/SCN-003-persistence-mechanisms.md).
-6. Validate detections under `detections/`.
+6. Run Scenario 004 from [`docs/scenarios/SCN-004-lateral-movement-attempts.md`](docs/scenarios/SCN-004-lateral-movement-attempts.md).
+7. Validate detections under `detections/`.
 
 ## Disclaimer
 

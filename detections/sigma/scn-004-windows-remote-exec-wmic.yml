@@ -1,0 +1,25 @@
+title: Windows WMIC Remote Process Create
+id: 2e3ff29f-36d2-4fbc-aa20-3992744f62d6
+status: experimental
+description: Detects WMIC remote process creation command patterns.
+author: project-lab
+date: 2026-03-02
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_img:
+    Image|endswith: '\wmic.exe'
+  selection_cmd:
+    CommandLine|contains|all:
+      - '/node:'
+      - 'process'
+      - 'call'
+      - 'create'
+  condition: selection_img and selection_cmd
+falsepositives:
+  - Approved remote administration workflows
+level: high
+tags:
+  - attack.lateral_movement
+  - attack.t1021.001

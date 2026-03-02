@@ -99,4 +99,45 @@
     </mitre>
     <group>attack,persistence,linux,correlation,</group>
   </rule>
+
+  <!-- SCN-004 Windows: remote execution pattern via wmic -->
+  <rule id="100140" level="13">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\wmic\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)/node:.*process\s+call\s+create</field>
+    <description>SCN-004: WMIC remote process creation pattern</description>
+    <mitre>
+      <id>T1021.001</id>
+    </mitre>
+    <group>attack,lateral_movement,windows,</group>
+  </rule>
+
+  <rule id="100141" level="14" frequency="3" timeframe="600">
+    <if_matched_sid>100140</if_matched_sid>
+    <description>SCN-004: Repeated WMIC remote execution behavior</description>
+    <mitre>
+      <id>T1021.001</id>
+    </mitre>
+    <group>attack,lateral_movement,windows,correlation,</group>
+  </rule>
+
+  <!-- SCN-004 Linux: ssh remote command pattern -->
+  <rule id="100150" level="11">
+    <if_group>auditd</if_group>
+    <regex type="pcre2">(?i)\bssh\s+.*@.*['"].*['"]</regex>
+    <description>SCN-004: SSH remote command execution pattern</description>
+    <mitre>
+      <id>T1021.004</id>
+    </mitre>
+    <group>attack,lateral_movement,linux,</group>
+  </rule>
+
+  <rule id="100151" level="13" frequency="4" timeframe="600">
+    <if_matched_sid>100150</if_matched_sid>
+    <description>SCN-004: Repeated SSH remote command activity</description>
+    <mitre>
+      <id>T1021.004</id>
+    </mitre>
+    <group>attack,lateral_movement,linux,correlation,</group>
+  </rule>
 </group>

@@ -5,3 +5,5 @@
 {"rule":{"id":"100120","description":"SCN-002: Suspicious access attempt to /etc/shadow"},"agent":{"name":"ubuntu-lab"}}
 {"rule":{"id":"100130","description":"SCN-003: File created in Windows Startup folder"},"agent":{"name":"win10-lab"}}
 {"rule":{"id":"100131","description":"SCN-003: Suspicious cron persistence command pattern"},"agent":{"name":"ubuntu-lab"}}
+{"rule":{"id":"100140","description":"SCN-004: WMIC remote process creation pattern"},"agent":{"name":"win10-lab"}}
+{"rule":{"id":"100150","description":"SCN-004: SSH remote command execution pattern"},"agent":{"name":"ubuntu-lab"}}
