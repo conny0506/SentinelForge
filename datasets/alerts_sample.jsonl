@@ -1,0 +1,7 @@
+{"rule":{"id":"100100","description":"SCN-001: Suspicious PowerShell EncodedCommand usage"},"agent":{"name":"win10-lab"}}
+{"rule":{"id":"100101","description":"SCN-001: Suspicious curl pipe bash command chain"},"agent":{"name":"ubuntu-lab"}}
+{"rule":{"id":"100100","description":"SCN-001: Suspicious PowerShell EncodedCommand usage"},"agent":{"name":"win10-lab"}}
+{"rule":{"id":"100110","description":"SCN-002: Windows credential store discovery command detected"},"agent":{"name":"win10-lab"}}
+{"rule":{"id":"100120","description":"SCN-002: Suspicious access attempt to /etc/shadow"},"agent":{"name":"ubuntu-lab"}}
+{"rule":{"id":"100130","description":"SCN-003: File created in Windows Startup folder"},"agent":{"name":"win10-lab"}}
+{"rule":{"id":"100131","description":"SCN-003: Suspicious cron persistence command pattern"},"agent":{"name":"ubuntu-lab"}}

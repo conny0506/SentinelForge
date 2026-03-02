@@ -1,0 +1,28 @@
+title: Linux Shadow File Access Attempt
+id: 6a2f90a5-3f90-4607-8ea6-f5fc420450ca
+status: experimental
+description: Detects command execution patterns attempting to access /etc/shadow.
+author: project-lab
+date: 2026-03-02
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_path:
+    CommandLine|contains: '/etc/shadow'
+  selection_cmd:
+    CommandLine|contains:
+      - 'cat '
+      - 'grep '
+      - 'cp '
+      - 'head '
+      - 'tail '
+      - 'awk '
+      - 'sed '
+  condition: selection_path and selection_cmd
+falsepositives:
+  - Approved system administration checks
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1003.008

@@ -1,0 +1,6 @@
+# Basic process and credential file visibility for lab detections.
+
+-a always,exit -F arch=b64 -S execve -k exec_monitor
+-a always,exit -F arch=b32 -S execve -k exec_monitor
+-w /etc/shadow -p rwa -k shadow_access
+-w /etc/passwd -p wa -k identity_changes

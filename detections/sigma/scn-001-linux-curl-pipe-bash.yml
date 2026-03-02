@@ -1,0 +1,22 @@
+title: Suspicious Curl Piped to Bash
+id: 3e80adf3-b516-42ad-8f1e-40a0f9903d92
+status: experimental
+description: Detects shell commands where curl output is piped to bash.
+author: project-lab
+date: 2026-03-02
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains|all:
+      - 'curl'
+      - '|'
+      - 'bash'
+  condition: selection
+falsepositives:
+  - Legitimate bootstrap/install scripts that use curl pipe bash
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.004

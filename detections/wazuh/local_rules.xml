@@ -1,0 +1,102 @@
+<group name="custom,threat_hunting,">
+  <!-- SCN-001 Windows: Encoded PowerShell execution -->
+  <rule id="100100" level="10">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\powershell(\.exe)?$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(-encodedcommand|\s-enc\s)</field>
+    <field name="win.eventdata.parentImage" negate="yes" type="pcre2">(?i)\\(ccmexec|intunemanagementextension|ansible|chef-client)\.exe$</field>
+    <description>SCN-001: Suspicious PowerShell EncodedCommand usage</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+    <group>attack,execution,powershell,</group>
+  </rule>
+
+  <rule id="100102" level="14" frequency="3" timeframe="300">
+    <if_matched_sid>100100</if_matched_sid>
+    <description>SCN-001: Repeated suspicious EncodedCommand execution</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+    <group>attack,execution,powershell,correlation,</group>
+  </rule>
+  <!-- SCN-001 Linux: curl | bash style command chain -->
+  <rule id="100101" level="12">
+    <if_group>auditd</if_group>
+    <regex type="pcre2">(?i)curl.*\|.*(bash|sh)</regex>
+    <description>SCN-001: Suspicious curl pipe to shell command chain</description>
+    <mitre>
+      <id>T1059.004</id>
+    </mitre>
+    <group>attack,execution,linux,</group>
+  </rule>
+  <!-- SCN-002 Windows: Credential store discovery attempts -->
+  <rule id="100110" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(cmdkey\s+/list|vaultcmd\s+/list)</field>
+    <description>SCN-002: Windows credential store discovery command detected</description>
+    <mitre>
+      <id>T1555</id>
+    </mitre>
+    <group>attack,credential_access,windows,</group>
+  </rule>
+  <rule id="100111" level="14" frequency="4" timeframe="300">
+    <if_matched_sid>100110</if_matched_sid>
+    <description>SCN-002: Repeated Windows credential store discovery activity</description>
+    <mitre>
+      <id>T1555</id>
+    </mitre>
+    <group>attack,credential_access,windows,correlation,</group>
+  </rule>
+  <!-- SCN-002 Linux: sensitive credential file access -->
+  <rule id="100120" level="13">
+    <if_group>auditd</if_group>
+    <regex type="pcre2">(?i)(cat|grep|cp|awk|sed|head|tail).*/etc/shadow</regex>
+    <description>SCN-002: Suspicious access attempt to /etc/shadow</description>
+    <mitre>
+      <id>T1003.008</id>
+    </mitre>
+    <group>attack,credential_access,linux,</group>
+  </rule>
+
+  <rule id="100121" level="10">
+    <if_group>auditd</if_group>
+    <regex type="pcre2">(?i)(chmod|chown).*/etc/shadow</regex>
+    <description>SCN-002: Permission or ownership change on /etc/shadow</description>
+    <mitre>
+      <id>T1070</id>
+    </mitre>
+    <group>attack,defense_evasion,linux,</group>
+  </rule>
+
+  <!-- SCN-003 Windows: startup folder persistence -->
+  <rule id="100130" level="11">
+    <if_group>sysmon_event11</if_group>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)\\Start Menu\\Programs\\Startup\\.*\.(cmd|bat|ps1|vbs|js)$</field>
+    <description>SCN-003: File created in Windows Startup folder</description>
+    <mitre>
+      <id>T1547.001</id>
+    </mitre>
+    <group>attack,persistence,windows,</group>
+  </rule>
+
+  <!-- SCN-003 Linux: cron persistence modification -->
+  <rule id="100131" level="11">
+    <if_group>auditd</if_group>
+    <regex type="pcre2">(?i)(crontab\s+|@reboot|/etc/cron\.)</regex>
+    <description>SCN-003: Suspicious cron persistence command pattern</description>
+    <mitre>
+      <id>T1053.003</id>
+    </mitre>
+    <group>attack,persistence,linux,</group>
+  </rule>
+
+  <rule id="100132" level="13" frequency="3" timeframe="600">
+    <if_matched_sid>100131</if_matched_sid>
+    <description>SCN-003: Repeated cron persistence activity</description>
+    <mitre>
+      <id>T1053.003</id>
+    </mitre>
+    <group>attack,persistence,linux,correlation,</group>
+  </rule>
+</group>

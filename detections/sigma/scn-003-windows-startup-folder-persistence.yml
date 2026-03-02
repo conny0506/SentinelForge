@@ -1,0 +1,26 @@
+title: Windows Startup Folder Persistence File Create
+id: b3695b30-ceea-4f33-a22f-2ea6915535f2
+status: experimental
+description: Detects file creation attempts in user Startup folder.
+author: project-lab
+date: 2026-03-02
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection_target:
+    TargetFilename|contains: '\Start Menu\Programs\Startup\'
+  selection_ext:
+    TargetFilename|endswith:
+      - '.cmd'
+      - '.bat'
+      - '.ps1'
+      - '.vbs'
+      - '.js'
+  condition: selection_target and selection_ext
+falsepositives:
+  - Legitimate software updater startup scripts
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1547.001

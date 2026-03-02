@@ -1,0 +1,17 @@
+<decoders>
+  <!-- Parse common sudo command lines from Linux auth logs -->
+  <decoder name="custom-sudo-command">
+    <parent>syslog</parent>
+    <prematch>sudo:</prematch>
+    <regex>sudo:\s+(\S+)\s+:\s+TTY=.*\s+PWD=.*\s+USER=.*\s+COMMAND=(.+)$</regex>
+    <order>srcuser,command</order>
+  </decoder>
+
+  <!-- Extract command arguments from raw EXECVE audit lines when needed -->
+  <decoder name="custom-audit-execve">
+    <parent>auditd</parent>
+    <prematch>type=EXECVE</prematch>
+    <regex>type=EXECVE.*a0="([^"]+)"(?:.*a1="([^"]+)")?(?:.*a2="([^"]+)")?.*</regex>
+    <order>audit.exe,audit.arg1,audit.arg2</order>
+  </decoder>
+</decoders>
