@@ -34,15 +34,14 @@ See full details in [`docs/architecture.md`](docs/architecture.md).
 
 ## Attack Scenarios
 
-Initial planned scenarios:
+1. Suspicious script execution (Windows + Linux) — spec written
+2. Credential access attempts (Windows + Linux) — spec written
+3. Persistence mechanisms (Windows + Linux) — spec written
+4. Lateral movement attempts (Windows + Linux) — spec written
+5. Data exfiltration behavior — **not written yet**
 
-1. Suspicious script execution (Windows + Linux)
-2. Credential access attempts (Windows + Linux)
-3. Persistence mechanisms (Windows + Linux)
-4. Lateral movement attempts (Windows + Linux)
-5. Data exfiltration behavior
-
-Scenario specs live under [`docs/scenarios`](docs/scenarios).
+Scenario specs live under [`docs/scenarios`](docs/scenarios). Each spec is a design and ATT&CK
+mapping; none has been executed against a live lab yet.
 
 ## Repository Structure
 
@@ -73,10 +72,21 @@ Scenario specs live under [`docs/scenarios`](docs/scenarios).
 
 ## Success Criteria
 
-- At least **5 attack scenarios** documented and executed.
-- At least **10 detection rules** with ATT&CK mapping.
-- False positive notes for each rule.
-- Reproducible setup docs and final report.
+Current state is stated explicitly rather than as a target, so the numbers below can be checked
+against the tree:
+
+| Criterion | Target | Now |
+|---|---|---|
+| Attack scenarios designed and ATT&CK-mapped | 5 | **4** (`docs/scenarios/`) |
+| Detection rules written | 10 | **8** Sigma (`detections/sigma/`) + Wazuh `local_rules.xml` |
+| False positive notes per rule | all | in rule files |
+| Reproducible setup docs | ✅ | `docs/architecture.md`, `docs/setup-wazuh.md` |
+| Scenarios executed in a live lab, evidence captured | 5 | **0 — planned** |
+| Final report | ✅ | `reports/final-report-template.md` is still a template |
+
+**The scenarios and rules are written and mapped; they have not yet been run against a live lab.**
+Scenario 5 (data exfiltration) and the last 2 detection rules are not written yet. Nothing here is
+claimed as verified until the lab run produces alert evidence under `datasets/`.
 
 ## Quick Start
 
